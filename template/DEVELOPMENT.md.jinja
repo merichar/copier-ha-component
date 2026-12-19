@@ -576,7 +576,7 @@ Your repository includes GitHub Actions workflows that run automatically:
 - Required for HACS submission
 
 ### Release (`.github/workflows/release.yml`)
-- **Triggers**: When a version tag (`v*`) is pushed
+- **Triggers**: When a version tag (`X.Y.Z`, no `v` prefix) is pushed
 - **Actions**: Verifies manifest version, creates GitHub Release with component zip
 - See [Release Process](#release-process) for how to trigger a release
 
@@ -661,12 +661,13 @@ Follow [Semantic Versioning](https://semver.org/):
 
 3. **Tag release**:
    ```bash
-   git tag -a vX.Y.Z -m "Release version X.Y.Z"
+   git tag -a X.Y.Z -m "Release version X.Y.Z"
    ```
 
 4. **Push to {{ vcs_name }}**:
    ```bash
-   git push origin main --tags
+   git pull --rebase
+   git push --atomic origin main X.Y.Z
    ```
 
 {% if using_github -%}

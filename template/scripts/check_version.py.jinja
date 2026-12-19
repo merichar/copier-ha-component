@@ -33,7 +33,7 @@ def get_latest_tag() -> str | None:
     """Get the latest git tag.
 
     Returns:
-        Tag string (without 'v' prefix) or None if no tags exist
+        Tag string (without a legacy 'v' prefix) or None if no tags exist
     """
     try:
         result = subprocess.run(
@@ -47,8 +47,8 @@ def get_latest_tag() -> str | None:
             return None
 
         tag = result.stdout.strip()
-        # Remove 'v' prefix if present
-        return tag.lstrip("v") if tag else None
+        # Remove a legacy 'v' prefix if present
+        return tag.removeprefix("v") if tag else None
     except (subprocess.TimeoutExpired, FileNotFoundError):
         return None
 
@@ -76,12 +76,12 @@ def main() -> int:
 
     # Compare versions
     if manifest_version != latest_tag:
-        print(f"WARNING: Version mismatch detected")
+        print("WARNING: Version mismatch detected")
         print(f"  Manifest version: {manifest_version}")
-        print(f"  Latest git tag:   v{latest_tag}")
-        print(f"  Update manifest.json before creating next release")
+        print(f"  Latest git tag:   {latest_tag}")
+        print("  Update manifest.json before creating next release")
     else:
-        print(f"Version check: {manifest_version} matches tag v{latest_tag}")
+        print(f"Version check: {manifest_version} matches tag {latest_tag}")
 
     return 0
 

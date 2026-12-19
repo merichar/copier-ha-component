@@ -338,7 +338,7 @@ The script will:
 * Validate semantic versioning format
 * Check for uncommitted changes
 * Verify new version is greater than latest tag
-* Create annotated tag
+* Create an annotated tag (a bare number, such as 1.2.3, with no `v` prefix)
 * Prompt to push to remote
 
 > **Note:** When the script is run without arguments, it returns the current tag.
@@ -359,12 +359,13 @@ The script will:
 
 3. **Tag release**:
    ```bash
-   git tag -a v1.x.x -m "Release v1.x.x"
+   git tag -a 1.x.x -m "Release 1.x.x"
    ```
 
 4. **Push to repository**:
    ```bash
-   git push origin main --tags
+   git pull --rebase
+   git push --atomic origin main 1.x.x
    ```
 
 ## Resources

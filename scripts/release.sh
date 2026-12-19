@@ -4,8 +4,12 @@
 
 set -e
 
-# Get latest tag for usage message
-LATEST_TAG=$(git tag --sort=-v:refname | head -n1 || echo "")
+# Print the highest release tag, reading legacy v-prefixed tags as bare numbers
+latest_tag() {
+    git tag | sed 's/^v//' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n1
+}
+
+LATEST_TAG=$(latest_tag)
 
 if [ $# -ne 1 ]; then
     echo "Usage: $0 <version>"
@@ -33,13 +37,17 @@ if ! git diff-index --quiet HEAD --; then
 fi
 
 # Check if tag already exists
-if git rev-parse "v$VERSION" >/dev/null 2>&1; then
-    echo "Error: Tag v$VERSION already exists"
+if git rev-parse -q --verify "refs/tags/$VERSION" >/dev/null || git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then
+    echo "Error: Tag $VERSION already exists"
     exit 1
 fi
 
+# Pick up commits pushed since the last pull before tagging
+git pull --rebase
+
 # Get latest tag and compare versions
-LATEST_TAG=$(git tag --sort=-v:refname | head -n1 | sed 's/^v//' || echo "0.0.0")
+LATEST_TAG=$(latest_tag)
+LATEST_TAG=${LATEST_TAG:-0.0.0}
 
 # Function to compare semantic versions
 version_gt() {
@@ -62,30 +70,30 @@ version_gt() {
 }
 
 if ! version_gt "$VERSION" "$LATEST_TAG"; then
-    echo "Error: New version ($VERSION) must be greater than latest tag (v$LATEST_TAG)"
-    echo "Latest tag: v$LATEST_TAG"
+    echo "Error: New version ($VERSION) must be greater than latest tag ($LATEST_TAG)"
+    echo "Latest tag: $LATEST_TAG"
     echo "Provided:   $VERSION"
     exit 1
 fi
 
-echo "Releasing template v$VERSION (previous: v$LATEST_TAG)"
+echo "Releasing template $VERSION (previous: $LATEST_TAG)"
 echo ""
 
 # Create annotated tag
-git tag -a "v$VERSION" -m "Release template v$VERSION"
+git tag -a "$VERSION" -m "Release template $VERSION"
 
-echo "Tagged v$VERSION"
+echo "Tagged $VERSION"
 echo ""
 echo "Push with:"
-echo "  git push origin main --tags"
+echo "  git push --atomic origin main $VERSION"
 echo ""
 read -p "Push now? (y/n) " -n 1 -r
 echo
 
 if [[ $REPLY =~ ^[Yy]$ ]]; then
-    git push origin main --tags
-    echo "Released template v$VERSION"
+    git push --atomic origin main "$VERSION"
+    echo "Released template $VERSION"
 else
     echo "Push cancelled. Run manually when ready:"
-    echo "  git push origin main --tags"
+    echo "  git push --atomic origin main $VERSION"
 fi
