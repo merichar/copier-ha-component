@@ -63,6 +63,8 @@ generate no-flow --data component_name="Test No Flow" --data include_config_flow
 uv venv --quiet --python 3.14 "$WORK/.venv"
 # shellcheck disable=SC1091
 source "$WORK/.venv/bin/activate"
+# A top-level folder beside custom_components, as a repo with images or docs has
+mkdir -p "$WORK/polling/images"
 (cd "$WORK/polling" && uv pip install --quiet -e ".[dev]") || fail "install dev dependencies"
 
 for variant in polling calculated no-flow; do
