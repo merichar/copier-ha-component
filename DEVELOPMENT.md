@@ -192,7 +192,7 @@ copier copy --trust --defaults --vcs-ref HEAD \
 
 ### Full Check
 
-`scripts/check-template.sh` generates three components (polling with a config flow, calculated, and no config flow), adds every scaffold with and without the entity base class, then runs the same ruff, yamllint and pytest checks a generated component's CI runs:
+`scripts/check-template.sh` checks that every action the workflows use has the tag or branch they name, generates three components (polling with a config flow, calculated, and no config flow), adds every scaffold with and without the entity base class, then runs the same ruff, yamllint and pytest checks a generated component's CI runs:
 
 ```bash
 ./scripts/check-template.sh            # work in a temporary folder

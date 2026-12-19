@@ -36,6 +36,25 @@ check() {
     fi
 }
 
+# Check that every action a workflow uses has the tag or branch it names
+echo "== actions"
+grep -rhoE 'uses: [A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@[A-Za-z0-9_.-]+' \
+    "$TEMPLATE/.github/workflows" "$TEMPLATE/template/.github/workflows" |
+    sed 's/^uses: //' | sort -u | {
+    missing=0
+    while read -r action; do
+        repo=$(echo "${action%@*}" | cut -d/ -f1-2)
+        ref=${action#*@}
+        if git ls-remote --exit-code "https://github.com/$repo" "refs/tags/$ref" "refs/heads/$ref" >/dev/null; then
+            echo "ok $action"
+        else
+            echo "$action has no tag or branch $ref"
+            missing=1
+        fi
+    done
+    exit $missing
+} || fail "action versions"
+
 generate polling --data component_name="Test Component" --data integration_type=local_polling
 generate calculated --data component_name="Test Calculated" --data integration_type=none
 generate no-flow --data component_name="Test No Flow" --data include_config_flow=false
