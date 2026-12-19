@@ -89,7 +89,7 @@ You'll be asked:
 ```
 your-component-name/
 ├── .github/
-│   ├── dependabot.yml             # Weekly action and dependency updates
+│   ├── dependabot.yml             # Weekly action updates
 │   └── workflows/
 │       ├── ci.yml                 # Lint (ruff + yamllint) + pytest + current HA check
 │       ├── validate.yml           # Hassfest + HACS validation

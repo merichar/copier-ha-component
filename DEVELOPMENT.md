@@ -53,7 +53,7 @@ copier-ha-component/
 │       └── default-answers.yml     # Test answers for pre-commit validation
 └── template/                       # Files that get copied/templated
     ├── .github/
-    │   ├── dependabot.yml             # Weekly action and dependency updates
+    │   ├── dependabot.yml             # Weekly action updates
     │   └── workflows/
     │       ├── ci.yml.jinja           # Lint + pytest + current HA check
     │       ├── validate.yml.jinja     # Hassfest + HACS validation
