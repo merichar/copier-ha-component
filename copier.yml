@@ -208,6 +208,9 @@ _exclude:
   - "{% if not include_config_flow %}custom_components/{{ component_slug }}/strings.json{% endif %}"
   - "{% if not include_config_flow %}custom_components/{{ component_slug }}/translations{% endif %}"
 
+  # License (only when chosen)
+  - "{% if not include_mit_license %}LICENSE{% endif %}"
+
   # GitHub Actions (only for GitHub users)
   - "{% if not using_github %}.github{% endif %}"
 
