@@ -128,10 +128,10 @@ class MyIntegrationSensor(MyIntegrationEntity, SensorEntity):
 
 ## Benefits
 
-1. **DRY** - device_info defined once, not per-platform
-2. **Consistency** - All entities use same unique_id pattern
-3. **Maintainability** - Change device info in one place
-4. **Device Grouping** - All entities show under one device in HA UI
+1. **DRY:** device_info defined once, not per-platform
+2. **Consistency:** All entities use same unique_id pattern
+3. **Maintainability:** Change device info in one place
+4. **Device Grouping:** All entities show under one device in HA UI
 
 ## Example Workflow
 

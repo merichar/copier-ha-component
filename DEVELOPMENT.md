@@ -19,7 +19,7 @@ Guide for working on the copier-ha-component template itself.
    powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
    ```
 
-   *Note: pip users can substitute `uv` commands with pip equivalents.*
+   > **Note:** pip users can substitute `uv` commands with pip equivalents.
 
 3. **Install copier**:
    ```bash
@@ -98,8 +98,7 @@ copier-ha-component/
     └── README.md.jinja
 ```
 
-**Note on platforms and features:**
-Platforms (sensor, switch, etc.), `api.py`, `entity.py`, and `services.yaml` are NOT in the default template. They're generated on-demand using `scripts/scaffold.py` from templates in `scripts/scaffolds/`.
+> **Note:** Platforms (sensor, switch, etc.), `api.py`, `entity.py`, and `services.yaml` are NOT in the default template. They're generated on-demand using `scripts/scaffold.py` from templates in `scripts/scaffolds/`.
 
 ## Key Files
 
@@ -112,9 +111,9 @@ Defines:
 - Post-generation tasks via `_tasks`
 - Post-generation message via `_message_after_copy`
 
-**Important settings**:
-- `_templates_suffix: .jinja` - Files ending in `.jinja` get templated
-- `_subdirectory: template` - Use `template/` as source directory
+**Important settings:**
+- `_templates_suffix: .jinja`: Files ending in `.jinja` get templated
+- `_subdirectory: template`: Use `template/` as source directory
 
 ### template/ Directory
 
@@ -173,9 +172,9 @@ copier copy --trust --defaults --vcs-ref HEAD \
 ```
 
 **Important flags:**
-* `--trust` - Required because template uses tasks for git initialization
-* `--vcs-ref HEAD` - Use current local state, not latest tag/remote
-* `--defaults` - Non-interactive mode, uses default values
+* `--trust`: Required because template uses tasks for git initialization
+* `--vcs-ref HEAD`: Use current local state, not latest tag/remote
+* `--defaults`: Non-interactive mode, uses default values
 
 **Test the generated component:**
    ```bash
@@ -342,7 +341,7 @@ The script will:
 * Create annotated tag
 * Prompt to push to remote
 
-*Note: When the script is run without arguments, it returns the current tag.*
+> **Note:** When the script is run without arguments, it returns the current tag.
 
 ### Option B: Manual Release
 

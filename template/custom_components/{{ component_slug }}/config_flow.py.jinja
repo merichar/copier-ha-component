@@ -1,25 +1,27 @@
 """Config flow for {{ component_name }} integration."""
+
 from __future__ import annotations
 
 from typing import Any
 
 import voluptuous as vol
+from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 
-from homeassistant import config_entries
-from homeassistant.core import HomeAssistant
-from homeassistant.data_entry_flow import FlowResult
-
-STEP_USER_DATA_SCHEMA = vol.Schema({
-    vol.Required("name"): str,
-})
+STEP_USER_DATA_SCHEMA = vol.Schema(
+    {
+        vol.Required("name"): str,
+    }
+)
 
 
-class ConfigFlow(config_entries.ConfigFlow, domain="{{ component_slug }}"):
+class {{ component_slug|replace('_', ' ')|title|replace(' ', '') }}ConfigFlow(ConfigFlow, domain="{{ component_slug }}"):
+    """Handle a config flow for {{ component_name }}."""
+
     VERSION = 1
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
-    ) -> FlowResult:
+    ) -> ConfigFlowResult:
         """Handle the initial step."""
         if user_input is None:
             return self.async_show_form(

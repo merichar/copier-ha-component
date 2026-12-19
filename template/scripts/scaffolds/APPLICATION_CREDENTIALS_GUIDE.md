@@ -52,8 +52,8 @@ Then:
 ## What the Template Provides
 
 The `application_credentials.py.jinja` template includes:
-- `async_get_authorization_server()` - Returns OAuth server endpoints
-- `async_get_description_placeholders()` - Provides help links for users
+- `async_get_authorization_server()`: Returns OAuth server endpoints
+- `async_get_description_placeholders()`: Provides help links for users
 - TODO comments for customization
 
 ## Additional Requirements

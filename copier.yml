@@ -206,6 +206,7 @@ _exclude:
   # Config Flow exclusions
   - "{% if not include_config_flow %}custom_components/{{ component_slug }}/config_flow.py{% endif %}"
   - "{% if not include_config_flow %}custom_components/{{ component_slug }}/strings.json{% endif %}"
+  - "{% if not include_config_flow %}custom_components/{{ component_slug }}/translations{% endif %}"
 
   # GitHub Actions (only for GitHub users)
   - "{% if not using_github %}.github{% endif %}"
@@ -215,9 +216,15 @@ _exclude:
 
 # Post-generation tasks
 _tasks:
-  - "git init -b main"
-  - "git add ."
-  - 'git commit -m "feat: initial component from copier-ha-component template"'
+  # Format and lint-fix the generated code, then make the first commit (new projects only)
+  - command: "uvx ruff format --quiet . && uvx ruff check --fix --quiet . || echo 'Note: Run ruff format and ruff check --fix after installing dev dependencies'"
+    when: "{{ _copier_operation == 'copy' }}"
+  - command: "git init -b main"
+    when: "{{ _copier_operation == 'copy' }}"
+  - command: "git add ."
+    when: "{{ _copier_operation == 'copy' }}"
+  - command: 'git commit -m "feat: initial component from copier-ha-component template"'
+    when: "{{ _copier_operation == 'copy' }}"
   - "prek install || echo 'Note: Run prek install after installing dev dependencies'"
 
 # Post-generation message

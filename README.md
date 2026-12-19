@@ -31,7 +31,7 @@ Follow the prompts, then see your component's [DEVELOPMENT.md](template/DEVELOPM
 
 ## Prerequisites
 
-**uv (recommended)** - Fast Python package manager
+**uv (recommended):** Fast Python package manager
 
 macOS/Linux:
 ```bash
@@ -43,9 +43,9 @@ Windows:
 powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-*Note: pip users can substitute `uv pip` with `pip` in all commands.*
+> **Note:** pip users can substitute `uv pip` with `pip` in all commands.
 
-**Copier** - Template engine
+**Copier:** Template engine
 
 ```bash
 uv tool install copier
@@ -54,7 +54,7 @@ uv tool install copier
 
 ### Optional
 
-**Docker** - For devcontainer or manual testing
+**Docker:** For devcontainer or manual testing
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (macOS/Windows)
 - [Docker Engine](https://docs.docker.com/engine/install/) (Linux)
 
@@ -73,7 +73,7 @@ Generate a new component:
 copier copy --trust gh:merichar/copier-ha-component your-component-name
 ```
 
-Note: The `--trust` flag is required because the template uses tasks for git initialization and helpful setup messages.
+> **Note:** The `--trust` flag is required because the template uses tasks for git initialization and helpful setup messages.
 
 You'll be asked:
 - Component name (e.g., "Acme Thermostat")

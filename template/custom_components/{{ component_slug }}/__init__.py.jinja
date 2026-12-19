@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
-from homeassistant.core import HomeAssistant
+{% if include_config_flow -%}
 from homeassistant.config_entries import ConfigEntry
+{% endif -%}
+from homeassistant.core import HomeAssistant
 
 {% if include_config_flow %}
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:

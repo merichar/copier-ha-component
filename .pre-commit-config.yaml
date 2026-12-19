@@ -24,6 +24,11 @@ repos:
       - id: codespell
         args: [--ignore-words-list=hass]
 
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+
   # Validate copier template syntax
   - repo: local
     hooks:

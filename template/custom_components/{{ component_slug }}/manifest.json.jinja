@@ -1,11 +1,14 @@
 {
   "domain": "{{ component_slug }}",
   "name": "{{ component_name }}",
-  "version": "0.1.0",
-  "documentation": "{{ vcs_uri_prefix }}{{ git_username }}/{{ repo_name }}",
-  "issue_tracker": "{{ vcs_uri_prefix }}{{ git_username }}/{{ repo_name }}/issues",
   "codeowners": ["@{{ git_username }}"],
-  "requirements": [],
+{%- if include_config_flow %}
+  "config_flow": true,
+{%- endif %}
   "dependencies": [],
-  "iot_class": "{{ iot_class }}"
+  "documentation": "{{ vcs_uri_prefix }}{{ git_username }}/{{ repo_name }}",
+  "iot_class": "{{ iot_class }}",
+  "issue_tracker": "{{ vcs_uri_prefix }}{{ git_username }}/{{ repo_name }}/issues",
+  "requirements": [],
+  "version": "0.1.0"
 }
