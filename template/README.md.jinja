@@ -1,5 +1,8 @@
 # {{ component_name }}
-
+{% if using_github %}
+![CI]({{ vcs_uri_prefix }}{{ git_username }}/{{ repo_name }}/actions/workflows/ci.yml/badge.svg)
+![Validate]({{ vcs_uri_prefix }}{{ git_username }}/{{ repo_name }}/actions/workflows/validate.yml/badge.svg)
+{% endif %}
 Home Assistant custom component for {{ component_name }}.
 
 ## Installation

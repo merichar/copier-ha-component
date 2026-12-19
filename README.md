@@ -15,14 +15,19 @@ copier copy --trust gh:merichar/copier-ha-component your-component-name
 
 Follow the prompts, then see your component's [DEVELOPMENT.md](template/DEVELOPMENT.md.jinja) for next steps.
 
+---
+
 ## Features
 
 - Modern Python tooling (uv, ruff, pytest)
+- GitHub Actions CI/CD (tests, HACS validation, automated releases)
 - Devcontainer support for VS Code, Emacs, Vim users
 - Optional config flow for UI configuration
 - Comprehensive development documentation
 - Editor-agnostic configuration
 - Semantic commit structure
+
+---
 
 ## Prerequisites
 
@@ -58,6 +63,8 @@ uv tool install copier
 - Emacs with lsp-mode or eglot
 - Vim/Neovim with LSP support
 
+---
+
 ## Usage
 
 Generate a new component:
@@ -75,16 +82,24 @@ You'll be asked:
 - IoT class (how component communicates)
 - License preference
 
+---
+
 ## What You Get
 
 ```
 your-component-name/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml                 # Lint (ruff + yamllint) + pytest on PRs
+│       ├── validate.yml           # Hassfest + HACS validation
+│       └── release.yml            # Tag-triggered release
 ├── .devcontainer/
 │   ├── devcontainer.json
 │   └── docker-compose.yml
 ├── .editorconfig
 ├── .gitignore
 ├── .pre-commit-config.yaml
+├── .yamllint
 ├── custom_components/
 │   └── your_slug/
 │       ├── __init__.py
@@ -144,6 +159,8 @@ python scripts/scaffold.py entity     # If you want shared base class
 
 See generated component's [scripts/SCAFFOLD.md](template/scripts/SCAFFOLD.md) for complete scaffold documentation.
 
+---
+
 ## After Generation
 
 Three development paths:
@@ -166,15 +183,21 @@ pytest
 
 See generated component's [DEVELOPMENT.md](template/DEVELOPMENT.md.jinja) for complete details.
 
+---
+
 ## Template Development
 
 Want to modify or contribute to this template? See [DEVELOPMENT.md](DEVELOPMENT.md).
+
+---
 
 ## Resources
 
 - [Home Assistant Developer Docs](https://developers.home-assistant.io/)
 - [Copier Documentation](https://copier.readthedocs.io/)
 - [uv Documentation](https://docs.astral.sh/uv/)
+
+---
 
 ## License
 

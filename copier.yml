@@ -207,6 +207,9 @@ _exclude:
   - "{% if not include_config_flow %}custom_components/{{ component_slug }}/config_flow.py{% endif %}"
   - "{% if not include_config_flow %}custom_components/{{ component_slug }}/strings.json{% endif %}"
 
+  # GitHub Actions (only for GitHub users)
+  - "{% if not using_github %}.github{% endif %}"
+
   # Always included: diagnostics.py, system_health.py
   # Not in template (added via script): api.py, services.yaml, platforms (sensor, switch, etc.)
 

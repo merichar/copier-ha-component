@@ -560,6 +560,27 @@ uv pip install mypy
 mypy custom_components/{{ component_slug }}
 ```
 
+{% if using_github -%}
+## Continuous Integration
+
+Your repository includes GitHub Actions workflows that run automatically:
+
+### CI (`.github/workflows/ci.yml`)
+- **Triggers**: Push to main, pull requests to main
+- **Checks**: Ruff linting, Ruff formatting, pytest
+- Ensures code quality before merging
+
+### Validation (`.github/workflows/validate.yml`)
+- **Triggers**: Push to main, pull requests, daily at midnight
+- **Checks**: Hassfest (Home Assistant integration validation), HACS compliance
+- Required for HACS submission
+
+### Release (`.github/workflows/release.yml`)
+- **Triggers**: When a version tag (`v*`) is pushed
+- **Actions**: Verifies manifest version, creates GitHub Release with component zip
+- See [Release Process](#release-process) for how to trigger a release
+
+{% endif -%}
 ## Debugging
 
 ### Enable Debug Logging
@@ -648,11 +669,21 @@ Follow [Semantic Versioning](https://semver.org/):
    git push origin main --tags
    ```
 
+{% if using_github -%}
+5. **GitHub Release is created automatically**:
+   - The release workflow detects the tag push
+   - Verifies manifest.json version matches the tag
+   - Creates a GitHub Release with auto-generated release notes
+   - Attaches a zip of your custom component for download
+
+   View releases at: {{ vcs_uri_prefix }}{{ git_username }}/{{ repo_name }}/releases
+{%- else -%}
 5. **Create release** on {{ vcs_name }}:
    - Go to your repository
    - Create a new release from your tag
    - Add release notes
    - Publish release
+{%- endif %}
 
 ### Publishing to HACS
 

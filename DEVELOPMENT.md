@@ -52,6 +52,11 @@ copier-ha-component/
 │   └── copier/
 │       └── default-answers.yml     # Test answers for pre-commit validation
 └── template/                       # Files that get copied/templated
+    ├── .github/
+    │   └── workflows/
+    │       ├── ci.yml.jinja           # Lint + pytest CI workflow
+    │       ├── validate.yml.jinja     # Hassfest + HACS validation
+    │       └── release.yml.jinja      # Tag-triggered GitHub Release
     ├── .devcontainer/
     │   ├── devcontainer.json.jinja
     │   └── docker-compose.yml
