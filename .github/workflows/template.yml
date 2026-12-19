@@ -1,0 +1,37 @@
+name: Template
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    name: Generate and check components
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v10
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Set a git identity for the generated first commit
+        run: |
+          git config --global user.name "Template Check"
+          git config --global user.email "template-check@example.com"
+          git config --global init.defaultBranch main
+
+      - name: Generate components and run their checks
+        run: ./scripts/check-template.sh

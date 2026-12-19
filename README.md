@@ -20,7 +20,7 @@ Follow the prompts, then see your component's [DEVELOPMENT.md](template/DEVELOPM
 ## Features
 
 - Modern Python tooling (uv, ruff, pytest)
-- GitHub Actions CI/CD (tests, HACS validation, automated releases)
+- GitHub Actions CI/CD (tests, a current Home Assistant check, HACS validation, automated releases) and Dependabot
 - Devcontainer support for VS Code, Emacs, Vim users
 - Optional config flow for UI configuration
 - Comprehensive development documentation
@@ -89,8 +89,9 @@ You'll be asked:
 ```
 your-component-name/
 ├── .github/
+│   ├── dependabot.yml             # Weekly action and dependency updates
 │   └── workflows/
-│       ├── ci.yml                 # Lint (ruff + yamllint) + pytest on PRs
+│       ├── ci.yml                 # Lint (ruff + yamllint) + pytest + current HA check
 │       ├── validate.yml           # Hassfest + HACS validation
 │       └── release.yml            # Tag-triggered release
 ├── .devcontainer/

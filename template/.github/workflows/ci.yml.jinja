@@ -7,6 +7,9 @@ on:
   pull_request:
     branches:
       - main
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -65,6 +68,22 @@ jobs:
 
       - name: Install dependencies
         run: uv pip install --system -e .[dev]
+
+      - name: Check that tests use the current Home Assistant
+        # pytest-homeassistant-custom-component pins one Home Assistant release
+        # and follows each one within a day. An older copy here means this
+        # Python is too old for current Home Assistant.
+        run: |
+          installed=$(python -c "from importlib.metadata import version; print(version('pytest-homeassistant-custom-component'))")
+          if ! latest=$(curl -fsSL https://pypi.org/pypi/pytest-homeassistant-custom-component/json | python -c "import json, sys; print(json.load(sys.stdin)['info']['version'])"); then
+            echo "::warning::Could not read the latest version from PyPI; skipping the check."
+            exit 0
+          fi
+          if [ "$installed" != "$latest" ]; then
+            echo "::error::Installed pytest-homeassistant-custom-component $installed, but $latest is out. Raise python-version in this workflow and requires-python in pyproject.toml to what current Home Assistant needs."
+            exit 1
+          fi
+          echo "Testing against pytest-homeassistant-custom-component $installed (latest)"
 
       - name: Run tests
         run: pytest

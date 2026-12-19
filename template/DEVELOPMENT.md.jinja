@@ -566,9 +566,13 @@ mypy custom_components/{{ component_slug }}
 Your repository includes GitHub Actions workflows that run automatically:
 
 ### CI (`.github/workflows/ci.yml`)
-- **Triggers**: Push to main, pull requests to main
-- **Checks**: Ruff linting, Ruff formatting, pytest
+- **Triggers**: Push to main, pull requests to main, Mondays
+- **Checks**: Ruff linting, Ruff formatting, yamllint, pytest
+- **Current Home Assistant check**: Fails when the installed `pytest-homeassistant-custom-component` isn't the latest release. That package pins one Home Assistant release, so an older copy means the workflow's Python is too old for current Home Assistant. Raise `python-version` in the workflow and `requires-python` in `pyproject.toml` together.
 - Ensures code quality before merging
+
+### Dependabot (`.github/dependabot.yml`)
+- Opens weekly pull requests for new action versions and raises the minimum versions in `pyproject.toml`
 
 ### Validation (`.github/workflows/validate.yml`)
 - **Triggers**: Push to main, pull requests, daily at midnight

@@ -53,8 +53,9 @@ copier-ha-component/
 │       └── default-answers.yml     # Test answers for pre-commit validation
 └── template/                       # Files that get copied/templated
     ├── .github/
+    │   ├── dependabot.yml             # Weekly action and dependency updates
     │   └── workflows/
-    │       ├── ci.yml.jinja           # Lint + pytest CI workflow
+    │       ├── ci.yml.jinja           # Lint + pytest + current HA check
     │       ├── validate.yml.jinja     # Hassfest + HACS validation
     │       └── release.yml.jinja      # Tag-triggered GitHub Release
     ├── .devcontainer/
@@ -188,6 +189,17 @@ copier copy --trust --defaults --vcs-ref HEAD \
    ```bash
    grep -r --exclude-dir=scaffolds "{{" . && echo "ERROR: Found untemplated variables!" || echo "OK"
    ```
+
+### Full Check
+
+`scripts/check-template.sh` generates three components (polling with a config flow, calculated, and no config flow), adds every scaffold with and without the entity base class, then runs the same ruff, yamllint and pytest checks a generated component's CI runs:
+
+```bash
+./scripts/check-template.sh            # work in a temporary folder
+./scripts/check-template.sh ../checks  # keep the generated components
+```
+
+The Template workflow (`.github/workflows/template.yml`) runs it on every push and pull request to main and every Monday, so a new Home Assistant or Python release that breaks generated components shows up even when the template hasn't changed. Dependabot (`.github/dependabot.yml`) updates the actions in this repository's own workflows; it doesn't read `.jinja` files, so bump the actions in `template/.github/workflows/` by hand when it does.
 
 ### Running prek
 
