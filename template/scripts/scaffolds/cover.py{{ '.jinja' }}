@@ -121,7 +121,7 @@ class {{ component_slug|replace('_', ' ')|title|replace(' ', '') }}Cover(
 
     async def async_set_cover_position(self, **kwargs: Any) -> None:
         """Move the cover to a specific position."""
-        position = kwargs.get("position", 0)
         # TODO: Implement set_position logic
+        # position = kwargs.get("position", 0)
         # await self.coordinator.api.set_position(position)
         await self.coordinator.async_request_refresh()

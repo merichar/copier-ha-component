@@ -15,13 +15,13 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 {% if has_entity_base -%}
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import DOMAIN, LOGGER
 from .coordinator import {{ component_slug|replace('_', ' ')|title|replace(' ', '') }}DataUpdateCoordinator
 from .entity import {{ component_slug|replace('_', ' ')|title|replace(' ', '') }}Entity
 {%- else -%}
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import DOMAIN, LOGGER
 from .coordinator import {{ component_slug|replace('_', ' ')|title|replace(' ', '') }}DataUpdateCoordinator
 {%- endif %}
 
@@ -95,6 +95,7 @@ class {{ component_slug|replace('_', ' ')|title|replace(' ', '') }}Light(
         """Turn on the light."""
         brightness = kwargs.get(ATTR_BRIGHTNESS)
         # TODO: Implement turn_on logic
+        LOGGER.debug("Turn on with brightness %s", brightness)
         # await self.coordinator.api.turn_on_light(brightness)
         await self.coordinator.async_request_refresh()
 

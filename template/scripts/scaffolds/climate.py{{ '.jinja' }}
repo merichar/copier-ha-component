@@ -116,10 +116,10 @@ class {{ component_slug|replace('_', ' ')|title|replace(' ', '') }}Climate(
 
     async def async_set_temperature(self, **kwargs: Any) -> None:
         """Set new target temperature."""
-        if (temperature := kwargs.get(ATTR_TEMPERATURE)) is None:
+        if kwargs.get(ATTR_TEMPERATURE) is None:
             return
         # TODO: Implement set_temperature logic
-        # await self.coordinator.api.set_temperature(temperature)
+        # await self.coordinator.api.set_temperature(kwargs[ATTR_TEMPERATURE])
         await self.coordinator.async_request_refresh()
 
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:

@@ -25,7 +25,7 @@ class {{ component_slug|replace('_', ' ')|title|replace(' ', '') }}ApiClient:
 
     async def async_get_data(self) -> dict[str, Any]:
         """Get data from the API.
-        
+
         TODO: Customize this method for your API:
         - Update the endpoint URL
         - Add authentication if needed
@@ -33,13 +33,13 @@ class {{ component_slug|replace('_', ' ')|title|replace(' ', '') }}ApiClient:
         - Handle API-specific error codes
         """
         url = f"http://{self._host}/api/data"
-        
+
         try:
             async with asyncio.timeout(10):
                 response = await self._session.get(url)
                 response.raise_for_status()
                 return await response.json()
-        except asyncio.TimeoutError as exception:
+        except TimeoutError as exception:
             _LOGGER.error("Timeout error fetching information: %s", exception)
             raise
         except aiohttp.ClientError as exception:
@@ -48,7 +48,7 @@ class {{ component_slug|replace('_', ' ')|title|replace(' ', '') }}ApiClient:
 
     async def async_set_state(self, state: bool) -> None:
         """Set device state.
-        
+
         TODO: Implement your control logic:
         - Update the endpoint URL
         - Format the request body
@@ -56,12 +56,12 @@ class {{ component_slug|replace('_', ' ')|title|replace(' ', '') }}ApiClient:
         """
         url = f"http://{self._host}/api/state"
         data = {"state": "on" if state else "off"}
-        
+
         try:
             async with asyncio.timeout(10):
                 response = await self._session.post(url, json=data)
                 response.raise_for_status()
-        except asyncio.TimeoutError as exception:
+        except TimeoutError as exception:
             _LOGGER.error("Timeout error setting state: %s", exception)
             raise
         except aiohttp.ClientError as exception:
@@ -70,7 +70,7 @@ class {{ component_slug|replace('_', ' ')|title|replace(' ', '') }}ApiClient:
 
     async def async_test_connection(self) -> bool:
         """Test if we can communicate with the device/service.
-        
+
         TODO: Implement a lightweight check:
         - Ping endpoint
         - Status check

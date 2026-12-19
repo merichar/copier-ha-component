@@ -22,7 +22,7 @@ class {{ component_slug|replace('_', ' ')|title|replace(' ', '') }}Entity(
         """Initialize the entity."""
         super().__init__(coordinator)
         self._entity_type = entity_type
-        
+
         # TODO: Extract device information from coordinator.data
         self._device_id = "device_123"  # Replace with actual device ID
         self._device_name = "{{ component_name }}"  # Replace with actual device name

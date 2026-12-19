@@ -33,9 +33,9 @@ async def async_get_triggers(
     """List device triggers for {{ component_name }} devices."""
     # TODO: Customize trigger list based on device capabilities
     # You can query device info or config entry to determine available triggers
-    
+
     triggers = []
-    
+
     # Add all defined trigger types
     for trigger_type in TRIGGER_TYPES:
         triggers.append(
@@ -46,7 +46,7 @@ async def async_get_triggers(
                 CONF_TYPE: trigger_type,
             }
         )
-    
+
     return triggers
 
 
@@ -59,9 +59,9 @@ async def async_attach_trigger(
     """Attach a trigger."""
     # TODO: Implement trigger attachment logic
     # This typically listens for events and fires the automation action
-    
+
     trigger_type = config[CONF_TYPE]
-    
+
     # Example: Listen for a custom event
     event_config = event_trigger.TRIGGER_SCHEMA(
         {
@@ -72,7 +72,7 @@ async def async_attach_trigger(
             },
         }
     )
-    
+
     return await event_trigger.async_attach_trigger(
         hass, event_config, action, trigger_info, platform_type="device"
     )
@@ -84,6 +84,6 @@ async def async_get_trigger_capabilities(
     """List trigger capabilities."""
     # TODO: Add any additional fields for trigger configuration
     # Example: Allow users to specify button number, motion sensitivity, etc.
-    
+
     # Return empty schema if no additional configuration needed
     return {}

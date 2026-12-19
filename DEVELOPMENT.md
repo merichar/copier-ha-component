@@ -184,9 +184,9 @@ copier copy --trust --defaults --vcs-ref HEAD \
    pytest
    ```
 
-**Check for untemplated variables:**
+**Check for untemplated variables** (the scaffold templates in `scripts/scaffolds/` keep theirs on purpose):
    ```bash
-   grep -r "{{" . && echo "ERROR: Found untemplated variables!" || echo "OK"
+   grep -r --exclude-dir=scaffolds "{{" . && echo "ERROR: Found untemplated variables!" || echo "OK"
    ```
 
 ### Running prek

@@ -253,7 +253,7 @@ _message_after_copy: |
        {%- endif %}
        python scripts/scaffold.py sensor
        python scripts/scaffold.py switch
-       (Available: api, sensor, binary_sensor, switch, button, light, cover, device_trigger, and more)
+       (Available: api, sensor, binary_sensor, switch, button, light, cover, climate, fan, lock, device_trigger, and more)
 
     3. Where to write your logic:
        {% if 'polling' in integration_type -%}
