@@ -2,6 +2,7 @@
 # Generate components from this template and check that each one passes the
 # lint, format and test steps its own CI runs, with every scaffold added.
 # Usage: ./scripts/check-template.sh [work-dir]
+# Without a work-dir, use a temporary one and delete it if every check passes.
 
 set -uo pipefail
 
@@ -94,4 +95,5 @@ if [ "$FAILURES" -gt 0 ]; then
     echo "$FAILURES check(s) failed. Generated components are in $WORK"
     exit 1
 fi
+[ $# -gt 0 ] || rm -rf "$WORK"
 echo "All checks passed."
