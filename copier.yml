@@ -219,7 +219,7 @@ _exclude:
 
 # Post-generation tasks
 _tasks:
-  # Format and lint-fix the generated code, then make the first commit (new projects only)
+  # Format and lint-fix the generated code, make the first commit and install the hooks (new projects only)
   - command: "uvx ruff format --quiet . && uvx ruff check --fix --quiet . || echo 'Note: Run ruff format and ruff check --fix after installing dev dependencies'"
     when: "{{ _copier_operation == 'copy' }}"
   - command: "git init -b main"
@@ -228,7 +228,8 @@ _tasks:
     when: "{{ _copier_operation == 'copy' }}"
   - command: 'git commit -m "feat: initial component from copier-ha-component template"'
     when: "{{ _copier_operation == 'copy' }}"
-  - "prek install || echo 'Note: Run prek install after installing dev dependencies'"
+  - command: "prek install || echo 'Note: Run prek install after installing dev dependencies'"
+    when: "{{ _copier_operation == 'copy' }}"
 
 # Post-generation message
 _message_after_copy: |
