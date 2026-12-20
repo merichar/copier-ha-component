@@ -1,9 +1,15 @@
 # {{ component_name }}
 {% if using_github %}
-![CI]({{ vcs_uri_prefix }}{{ git_username }}/{{ repo_name }}/actions/workflows/ci.yml/badge.svg)
-![Validate]({{ vcs_uri_prefix }}{{ git_username }}/{{ repo_name }}/actions/workflows/validate.yml/badge.svg)
+[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2F{{ git_username }}%2F{{ repo_name }}%2Fmain%2Fcustom_components%2F{{ component_slug }}%2Fmanifest.json&query=%24.version&label=version&color=blue&style=flat-square)]({{ vcs_uri_prefix }}{{ git_username }}/{{ repo_name }}/releases)
+[![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5?style=flat-square)](https://my.home-assistant.io/redirect/hacs_repository/?owner={{ git_username }}&repository={{ repo_name }}&category=integration)
+[![CI](https://img.shields.io/github/actions/workflow/status/{{ git_username }}/{{ repo_name }}/ci.yml?branch=main&label=CI&style=flat-square)]({{ vcs_uri_prefix }}{{ git_username }}/{{ repo_name }}/actions/workflows/ci.yml)
+[![Validate](https://img.shields.io/github/actions/workflow/status/{{ git_username }}/{{ repo_name }}/validate.yml?branch=main&label=Validate&style=flat-square)]({{ vcs_uri_prefix }}{{ git_username }}/{{ repo_name }}/actions/workflows/validate.yml)
 {% endif %}
 Home Assistant custom component for {{ component_name }}.
+
+## Features
+
+<!-- TODO: Update this section before first release -->
 
 ## Installation
 
@@ -68,10 +74,6 @@ Add the following to your `configuration.yaml`:
 Restart Home Assistant after making changes.
 {% endif %}
 
-## Features
-
-<!-- TODO: Update this section before first release -->
-
 ## Support
 
 - [Report an issue]({{ vcs_uri_prefix }}{{ git_username }}/{{ repo_name }}/issues)
@@ -80,6 +82,8 @@ Restart Home Assistant after making changes.
 ## Development
 
 Want to contribute? See [DEVELOPMENT.md](DEVELOPMENT.md) for development setup and guidelines.
+
+This component was made from [copier-ha-component](https://github.com/merichar/copier-ha-component), a Copier template for Home Assistant components.
 
 ## License
 

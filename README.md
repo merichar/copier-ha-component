@@ -24,6 +24,7 @@ Follow the prompts, then see your component's [DEVELOPMENT.md](template/DEVELOPM
 - Devcontainer support for VS Code, Emacs, Vim users
 - Optional config flow for UI configuration
 - Comprehensive development documentation
+- An `AGENTS.md` with instructions for AI coding agents
 - Editor-agnostic configuration
 - Semantic commit structure
 
@@ -84,6 +85,39 @@ You'll be asked:
 
 ---
 
+## Set Up With an AI Agent
+
+Copy this prompt into an AI coding agent that can run commands on your computer:
+
+```text
+Create a Home Assistant custom component from the copier-ha-component template.
+
+1. Ask me for the component's name, what it connects to, my name, my email address
+   and my GitHub username. Don't guess any of them.
+2. Choose an integration_type and tell me why: local_polling, cloud_polling,
+   local_push, cloud_push, assumed_state or none.
+3. Install uv if it's missing. Then run this command with my answers filled in. It
+   asks no questions, because --defaults answers the rest:
+
+   uvx copier copy --trust --defaults \
+     --data component_name="Acme Thermostat" \
+     --data integration_type=local_polling \
+     --data author_name="Andrew Carnegie" \
+     --data author_email=ac00@example.com \
+     --data git_username=ac00 \
+     gh:merichar/copier-ha-component ha-acme-thermostat
+
+   Name the folder ha- and the component's name in lowercase with hyphens.
+4. Read AGENTS.md in the new folder and follow it. Set up the environment and run
+   the tests.
+5. Tell me what you made and what's left to write. Don't create a GitHub repository
+   or push anything unless I ask.
+```
+
+`--trust` lets the template run its setup tasks: formatting the code, making the first commit and installing the commit hooks. They're listed under `_tasks` in [copier.yml](copier.yml).
+
+---
+
 ## What You Get
 
 ```
@@ -130,6 +164,7 @@ your-component-name/
 │   └── test_init.py
 ├── docker-compose.yml
 ├── hacs.json
+├── AGENTS.md                      # Instructions for AI coding agents
 ├── LICENSE                        # MIT license (optional)
 ├── pyproject.toml
 ├── README.md
