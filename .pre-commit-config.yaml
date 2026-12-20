@@ -34,7 +34,8 @@ repos:
     hooks:
       - id: test-copier-generation
         name: Test copier template generation
-        entry: bash -c 'copier copy --trust --defaults --vcs-ref HEAD --data-file tests/copier/default-answers.yml . /tmp/copier-test-$$ && rm -rf /tmp/copier-test-$$'
+        # Clear Git's hook variables so Copier doesn't write to this repository's index
+        entry: bash -c 'unset "${!GIT_@}"; copier copy --trust --defaults --vcs-ref HEAD --data-file tests/copier/default-answers.yml . /tmp/copier-test-$$ && rm -rf /tmp/copier-test-$$'
         language: system
         pass_filenames: false
         always_run: true
