@@ -17,5 +17,11 @@
     "abort": {
       "already_configured": "Device is already configured"
     }
+  },
+  "system_health": {
+    "info": {
+{% if 'polling' in integration_type %}      "can_reach_server": "Reach server",
+{% endif %}      "config_entries": "Configured entries"
+    }
   }
 }

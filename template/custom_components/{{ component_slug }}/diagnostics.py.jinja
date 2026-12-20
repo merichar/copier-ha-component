@@ -7,19 +7,19 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
-from .const import DOMAIN
+{% if 'polling' in integration_type %}from .const import DOMAIN
 
-
+{% endif %}
 async def async_get_config_entry_diagnostics(
     hass: HomeAssistant, entry: ConfigEntry
 ) -> dict[str, Any]:
     """Return diagnostics for a config entry."""
-    coordinator = hass.data[DOMAIN][entry.entry_id]
+{% if 'polling' in integration_type %}    coordinator = hass.data.get(DOMAIN, {}).get(entry.entry_id)
 
-    return {
+{% endif %}    return {
         "entry": {
             "title": entry.title,
             "unique_id": entry.unique_id,
         },
-        "data": coordinator.data,
-    }
+{% if 'polling' in integration_type %}        "data": coordinator.data if coordinator else None,
+{% endif %}    }
